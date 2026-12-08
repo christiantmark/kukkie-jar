@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop | Kukkie Jar</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<div class="page-title"><h1>Our <span class="script">Cookies</span></h1><p>Baked fresh to order. Pick your favorites!</p></div>
+<section><div class="wrap"><div class="filters" id="filters"></div><div class="grid" id="grid"></div></div></section>
+<script src="js/products.js"></script><script src="js/main.js"></script>
+<script>
+const cats=['All',...new Set(PRODUCTS.map(p=>p.cat))];
+const f=document.getElementById('filters'),g=document.getElementById('grid');
+function show(c){g.innerHTML=PRODUCTS.filter(p=>c==='All'||p.cat===c).map(cardHTML).join('');
+f.innerHTML=cats.map(x=>`<button class="${x===c?'on':''}" onclick="show('${x}')">${x}</button>`).join('')}
+show('All');
+</script></body></html>

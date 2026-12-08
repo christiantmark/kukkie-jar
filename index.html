@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kukkie Jar | Gourmet Cookies Made with Love</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<section class="hero" style="padding:0"><div class="wrap">
+<div><div class="eyebrow">Small batch. Big flavor.</div>
+<h1>Gourmet Cookies Made with <span class="script">Love</span> ♥</h1>
+<p>We're two food scientists with a passion for creating high-quality cookies using premium ingredients and a whole lot of heart.</p>
+<a class="btn" href="shop.html">Shop Cookies ♥</a> <a class="btn ghost" href="about.html">Our Story</a></div>
+<div class="hero-art"><img src="assets/Kawaii%20Kukkie%20Jar%20Cookie%20Badge.png" alt="Kukkie Jar"></div></div></section>
+<section><div class="wrap"><div class="features">
+<div class="feature"><div class="ic">🥣</div><h3>Small Batch</h3><p>Baked in limited quantities for maximum freshness.</p></div>
+<div class="feature"><div class="ic">🍃</div><h3>Quality Ingredients</h3><p>Premium butter, rich chocolate, and thoughtfully selected ingredients.</p></div>
+<div class="feature"><div class="ic">💞</div><h3>Women Owned</h3><p>Proudly owned and operated by two women and longtime friends.</p></div>
+<div class="feature"><div class="ic">🧤</div><h3>Baked Fresh</h3><p>Every cookie is baked to order for that just-baked goodness.</p></div>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap"><h2 class="section-title">Fan <span class="script">Favorites</span></h2><p class="sub">The cookies everyone keeps coming back for</p>
+<div class="grid" id="fav"></div></div></section>
+<section class="cta"><div class="wrap"><h2>Ready to Order?</h2><p style="margin-bottom:20px">Place your order for pickup or local delivery. Thank you for supporting our small business!</p><a class="btn" href="order.html">Order Now ♥</a></div></section>
+<section><div class="wrap"><div class="split" style="max-width:800px;margin:auto">
+<div class="center" id="qrbox" style="display:none"><img src="assets/instagram-qr.png" alt="Scan to follow @kukkiejar on Instagram" style="width:220px;background:#fff;border-radius:20px;padding:10px;border:3px dashed var(--pink)" onload="document.getElementById('qrbox').style.display='block'"></div>
+<div><h2 style="font-size:2rem">Follow us on <span class="script">Instagram!</span></h2><p style="color:var(--muted);margin:10px 0 18px">New flavors, behind-the-scenes and more. Scan the code or tap below.</p><a class="btn" href="https://instagram.com/kukkiejar">@kukkiejar ♥</a></div></div></div></section>
+<script>const q=new Image();q.onload=()=>document.getElementById('qrbox').style.display='block';q.src='assets/instagram-qr.png'</script>
+<script src="js/products.js"></script><script src="js/main.js"></script>
+<script>document.getElementById('fav').innerHTML=PRODUCTS.filter(p=>p.fav).map(cardHTML).join('')</script></body></html>

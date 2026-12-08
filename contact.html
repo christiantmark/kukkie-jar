@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact | Kukkie Jar</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<div class="page-title"><h1>Say <span class="script">Hello</span></h1><p>Custom orders, questions, or just cookie love</p></div>
+<section><div class="wrap"><form id="cf">
+<input required name="Name" placeholder="Name"><input required name="email" type="email" placeholder="Email"><textarea required name="Message" rows="5" placeholder="Your message"></textarea><button class="btn">Send ♥</button></form>
+<div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:36px">
+<div style="background:#fff;border:2px dashed var(--soft);border-radius:18px;padding:16px 26px;text-align:center"><div style="font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em">Email</div><a href="mailto:thekukkiejar@gmail.com" style="font:600 1.2rem 'Poppins',sans-serif;color:var(--ink)">thekukkiejar@gmail.com</a></div>
+<div style="background:#fff;border:2px dashed var(--soft);border-radius:18px;padding:16px 26px;text-align:center"><div style="font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em">Instagram</div><a href="https://instagram.com/kukkiejar" style="font:600 1.2rem 'Poppins',sans-serif;color:var(--ink)">@kukkiejar</a></div></div></div></section>
+<script>document.getElementById('cf').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);fd.append('_subject','Kukkie Jar contact message');
+try{const r=await fetch('https://formsubmit.co/ajax/thekukkiejar@gmail.com',{method:'POST',body:fd,headers:{Accept:'application/json'}});if(!r.ok)throw 0;e.target.innerHTML='<h3>Thanks! We\'ll be in touch ♥</h3>'}catch(_){alert('Something went wrong. Please email thekukkiejar@gmail.com')}}</script>
+<script src="js/main.js"></script></body></html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<circle cx="100" cy="100" r="96" fill="#fff" stroke="#ff4f93" stroke-width="5"/>
+<circle cx="100" cy="100" r="87" fill="none" stroke="#ff4f93" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M82 24 l-18-10 q-4 10 6 16z M118 24 l18-10 q4 10-6 16z" fill="#ffb3d1" stroke="#ff4f93" stroke-width="2"/>
+<circle cx="100" cy="25" r="6" fill="#ff7eb6" stroke="#ff4f93" stroke-width="2"/>
+<text x="100" y="68" text-anchor="middle" font-family="Pacifico, cursive" font-size="30" fill="#222">kukkie jar</text>
+<ellipse cx="100" cy="94" rx="38" ry="9" fill="#ffc2dc" stroke="#222" stroke-width="2"/>
+<circle cx="100" cy="83" r="7" fill="#ffb3d1" stroke="#222" stroke-width="2"/>
+<path d="M56 105 q-6 40 22 52 h44 q28-12 22-52z" fill="#f4fbff" stroke="#222" stroke-width="2.5"/>
+<circle cx="84" cy="130" r="20" fill="#f0a63a" stroke="#222" stroke-width="2"/>
+<circle cx="118" cy="130" r="20" fill="#8a5233" stroke="#222" stroke-width="2"/>
+<g fill="#222"><circle cx="78" cy="127" r="2.5"/><circle cx="90" cy="127" r="2.5"/><circle cx="112" cy="127" r="2.5"/><circle cx="124" cy="127" r="2.5"/></g>
+<g fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round"><path d="M80 135 q4 4 8 0"/><path d="M114 135 q4 4 8 0"/></g>
+<g fill="#ff7eb6"><circle cx="73" cy="134" r="3" opacity=".6"/><circle cx="95" cy="134" r="3" opacity=".6"/></g>
+<text x="100" y="178" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="9" fill="#222">GOURMET ♥ COOKIES</text>
+<text x="100" y="188" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="7" fill="#222">MADE WITH LOVE</text>
+</svg>
