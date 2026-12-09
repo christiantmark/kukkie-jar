@@ -44,6 +44,7 @@ section{padding:64px 0}
 .card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px #ff4f9318;transition:.2s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-6px)}
 .card .pic{height:180px;display:grid;place-items:center;font-size:5rem;background:var(--blush)}
+.card .pic img{width:100%;height:100%;object-fit:cover}
 .card .body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .card h3{font-size:1.25rem}
 .card p{color:var(--muted);font-size:.88rem;flex:1}
