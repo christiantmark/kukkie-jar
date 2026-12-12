@@ -1,7 +1,6 @@
 const PRODUCTS=[
 {name:'Dark Chocolate Sea Salt',cat:'Classics',price:4,emoji:'🍫',image:'assets/dark-chocolate-sea-salt.jpeg',desc:'Rich dark chocolate chunks finished with flaky sea salt.',fav:true},
 {name:'Snickerdoodle',cat:'Classics',price:4,emoji:'✨',image:'assets/snickerdoodle.jpeg',desc:'Cinnamon-sugar coated, soft and chewy.'},
-{name:'Ginger Snap',cat:'Classics',price:4,emoji:'🫚',desc:'Warm spiced molasses and ginger with a crackly top.'},
 {name:'Oatmeal Raisin',cat:'Classics',price:4,emoji:'🌾',image:'assets/oatmeal-raisin.png',desc:'Chewy oats, plump raisins, and cozy cinnamon.'},
 {name:'Sour Cherry White Chocolate Chip',cat:'Specialty',price:4,emoji:'🍒',image:'assets/sour-cherry-white-chocolate-chip.png',desc:'Tart sour cherries with creamy white chocolate chips.',fav:true},
 {name:'Matcha Raspberry White Chocolate Chip',cat:'Specialty',price:4,emoji:'🍵',image:'assets/matcha-raspberry-white-chocolate-chip.png',desc:'Ceremonial grade matcha, bright raspberry, and white chocolate.',fav:true},
