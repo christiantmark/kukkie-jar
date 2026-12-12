@@ -1,28 +1,57 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Order | Kukkie Jar</title>
+<title>Order Form | Kukkie Jar</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css"></head><body>
-<div class="page-title"><h1>Your <span class="script">Order</span></h1><p>Pickup or local delivery</p></div>
-<section><div class="wrap" style="max-width:640px">
-<div id="items" style="background:#fff;border-radius:20px;padding:20px;margin-bottom:26px"></div>
-<form id="f"><input required name="Name" placeholder="Your name"><input required name="email" type="email" placeholder="Email"><input name="Phone" placeholder="Phone">
-<select name="Fulfillment"><option>Pickup</option><option>Local delivery</option></select><input name="Date" type="date" required>
-<textarea name="Notes" rows="3" placeholder="Notes or allergies"></textarea><button class="btn">Place Order ♥</button></form></div></section>
-<script src="js/main.js"></script>
+<link rel="stylesheet" href="css/style.css?v=20261209-2"></head><body>
+<div class="page-title"><h1>Checkout <span class="script">Request</span></h1><p>Build your cart, then submit this form. You will not be charged online.</p></div>
+<section><div class="wrap" style="max-width:760px">
+<div style="background:#fff;border-radius:22px;border:2px dashed var(--soft);padding:24px">
+<div id="items" style="background:#fff;border-radius:16px;border:2px solid var(--soft);padding:16px;margin-bottom:18px"></div>
+<p style="color:var(--muted);margin-bottom:18px">When you submit, we’ll email you from the Kukkie Jar Gmail to confirm details and coordinate meetup.</p>
+<form id="orderRequestForm">
+<input required name="Name" placeholder="Your name">
+<input required name="email" type="email" placeholder="Email">
+<input name="Phone" placeholder="Phone (optional)">
+<input required name="Preferred Date" type="date">
+<input required name="Preferred Meetup Time" type="time">
+<input name="Meetup Area" placeholder="Preferred meetup area (optional)">
+<textarea name="Notes" rows="3" placeholder="Anything else we should know?"></textarea>
+<button class="btn">Send Checkout Request ♥</button>
+</form>
+<p id="orderMsg" style="margin-top:12px;color:var(--muted);font-size:.92rem"></p>
+</div></div></section>
+<script src="js/main.js?v=20261209-5"></script>
 <script>
 const box=document.getElementById('items');
-function render(){const sub=cart.reduce((a,c)=>a+c.price*c.qty,0);const d=localStorage.getItem('kj-code')==='KUKKIE15'&&sub?sub*.15:0;const t=sub-d;
-box.innerHTML=cart.length?cart.map((c,i)=>`<p>${c.qty} × ${c.name} — $${(c.price*c.qty).toFixed(2)} <a href="#" onclick="cart.splice(${i},1);save();render();return false" style="color:var(--pink)">remove</a></p>`).join('')+(d?`<p style="margin-top:10px">First-order 15% off (KUKKIE15): <b>-$${d.toFixed(2)}</b></p>`:'')+`<p class="price" style="margin-top:10px">Total: $${t.toFixed(2)}</p>`:'<p>Your jar is empty. <a class="script" href="shop.html">Shop cookies</a></p>'}
+function render(){
+const sub=cart.reduce((a,c)=>a+c.price*c.qty,0);
+box.innerHTML=cart.length
+?cart.map((c,i)=>`<p>${c.qty} × ${c.name} — $${(c.price*c.qty).toFixed(2)} <a href="#" onclick="cart.splice(${i},1);save();render();return false" style="color:var(--pink)">remove</a></p>`).join('')+`<p class="price" style="margin-top:10px">Estimated Total: $${sub.toFixed(2)}</p>`
+:`<p>Your cart is empty. <a class="script" href="shop.html">Go to menu</a></p>`;
+}
 render();
-document.getElementById('f').onsubmit=async e=>{e.preventDefault();
-if(!cart.length){alert('Your jar is empty! Add some cookies first ♥');return}
-const sub=cart.reduce((a,c)=>a+c.price*c.qty,0),code=localStorage.getItem('kj-code')==='KUKKIE15',tot=code?sub*.85:sub;
-const fd=new FormData(e.target);
-fd.append('Order',cart.map(c=>`${c.qty} x ${c.name} ($${(c.price*c.qty).toFixed(2)})`).join('\n'));
-fd.append('Discount',code?'KUKKIE15 (15% off)':'none');fd.append('Total','$'+tot.toFixed(2));
-fd.append('_subject','New Kukkie Jar order!');fd.append('_template','table');
-const btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='Sending...';
-try{const r=await fetch('https://formsubmit.co/ajax/thekukkiejar@gmail.com',{method:'POST',body:fd,headers:{Accept:'application/json'}});if(!r.ok)throw 0}
-catch(_){btn.disabled=false;btn.textContent='Place Order ♥';alert('Sorry, something went wrong. Please email thekukkiejar@gmail.com or DM @kukkiejar on Instagram.');return}
-localStorage.removeItem('kj-code');cart.length=0;save();render();box.innerHTML='<h3>Thank you! ♥</h3><p>We\'ll email you to confirm your order.</p>'};
+document.getElementById('orderRequestForm').onsubmit=async e=>{
+e.preventDefault();
+if(!cart.length){alert('Your cart is empty. Please add cookies from the menu first.');return}
+const form=e.target;
+const msg=document.getElementById('orderMsg');
+const fd=new FormData(form);
+fd.append('_captcha','false');
+fd.append('Order Summary',cart.map(c=>`${c.qty} x ${c.name} ($${(c.price*c.qty).toFixed(2)})`).join('\n'));
+fd.append('Estimated Total','$'+cart.reduce((a,c)=>a+c.price*c.qty,0).toFixed(2));
+fd.append('_subject','New Kukkie Jar checkout request');
+fd.append('_template','table');
+const btn=form.querySelector('button');
+btn.disabled=true;btn.textContent='Sending...';msg.textContent='';
+try{
+const r=await fetch('https://formsubmit.co/ajax/thekukkiejar@gmail.com',{method:'POST',body:fd,headers:{Accept:'application/json'}});
+if(!r.ok)throw 0;
+form.reset();
+cart.length=0;save();render();
+msg.textContent='Thanks! Your checkout request was sent. We will email you to discuss meetup details.';
+}
+catch(_){
+msg.textContent='Sorry, something went wrong. Please email thekukkiejar@gmail.com directly.';
+}
+btn.disabled=false;btn.textContent='Send Checkout Request ♥';
+};
 </script></body></html>

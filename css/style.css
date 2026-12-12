@@ -21,9 +21,9 @@ nav a.active,nav a:hover{color:var(--pink);border-bottom:2px solid var(--pink)}
 .btn.ghost{background:#fff;color:var(--pink)!important;border:2px solid var(--pink);box-shadow:none}
 nav .btn{border-bottom:0!important;padding:10px 22px}
 .hero{background:linear-gradient(135deg,var(--blush),var(--soft));overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding-top:60px;padding-bottom:60px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:36px;padding-top:60px;padding-bottom:60px}
 .eyebrow{color:var(--pink);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}
-.hero h1{font-size:3.6rem;margin:10px 0 16px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);margin:10px 0 16px;overflow-wrap:anywhere}
 .hero p{color:var(--muted);margin-bottom:26px;max-width:460px}
 .hero-art{display:flex;justify-content:center;position:relative}
 .hero-art img{width:min(380px,90%);filter:drop-shadow(0 14px 24px #ff4f9340);animation:float 4s ease-in-out infinite}
@@ -41,13 +41,13 @@ section{padding:64px 0}
 .feature h3{margin:8px 0;font-size:1.2rem}
 .feature p{color:var(--muted);font-size:.9rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
-.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px #ff4f9318;transition:.2s;display:flex;flex-direction:column}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 24px #ff4f9318;transition:.2s;display:grid;grid-template-rows:200px 1fr}
 .card:hover{transform:translateY(-6px)}
-.card .pic{height:180px;display:grid;place-items:center;font-size:5rem;background:var(--blush)}
-.card .pic img{width:100%;height:100%;object-fit:cover}
-.card .body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card h3{font-size:1.25rem}
-.card p{color:var(--muted);font-size:.88rem;flex:1}
+.card .pic{height:100%;display:grid;place-items:center;font-size:5rem;background:var(--blush);position:relative;z-index:0}
+.card .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1;background:#fff;border-top:1px solid #ffe4ef;min-height:220px;position:relative;z-index:1}
+.card h3{font-size:1.25rem;line-height:1.25;overflow-wrap:anywhere}
+.card p{color:var(--muted);font-size:.88rem;flex:1;min-height:48px}
 .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
 .price{font-weight:700;color:var(--pink)}
 .card .btn{padding:8px 18px;font-size:.8rem}
@@ -79,4 +79,6 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pink)}
 .modal .x{position:absolute;top:10px;right:16px;border:0;background:none;font-size:1.8rem;cursor:pointer;color:var(--pink)}
 footer{background:#fff;border-top:3px dashed var(--soft);padding:40px 0;text-align:center;color:var(--muted);font-size:.9rem}
 footer nav{justify-content:center;margin-bottom:14px;flex-wrap:wrap}
-@media(max-width:800px){.hero .wrap,.split{grid-template-columns:1fr}.features{grid-template-columns:1fr 1fr}.hero h1{font-size:2.6rem}header .wrap{flex-direction:column}nav{gap:14px;flex-wrap:wrap;justify-content:center}}
+@media(max-width:1180px){header .wrap{flex-direction:column;align-items:center}.brand img{width:72px;height:72px}nav{gap:14px;flex-wrap:wrap;justify-content:center}}
+@media(max-width:1024px){.hero .wrap{grid-template-columns:1fr}.hero .wrap>div:first-child{text-align:center}.hero p{margin-left:auto;margin-right:auto}}
+@media(max-width:800px){.hero .wrap,.split{grid-template-columns:1fr}.features{grid-template-columns:1fr 1fr}}
